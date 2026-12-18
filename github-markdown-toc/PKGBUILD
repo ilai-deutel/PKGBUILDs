@@ -1,7 +1,7 @@
 # Maintainer: Ilaï Deutel <PlMWPh1WSmypRv0JQljz> (echo ... | tr 'A-Za-z' 'l-za-kL-ZA-K' | base64 -d)
 
 pkgname=github-markdown-toc
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc='Easy TOC creation for GitHub README.md'
 arch=('any')
@@ -10,7 +10,7 @@ depends=('bash')
 checkdepends=('bats')
 license=('MIT')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/ekalinin/github-markdown-toc/archive/$pkgver.tar.gz")
-sha1sums=('8dde36ca28578d70ec7fb073085b658b9d5f0a97')
+sha1sums=('c301b8c73d8ef3fa22e6d1e135759b7ce0bbb192')
 
 check() {
   cd "$srcdir/$pkgname-$pkgver"
