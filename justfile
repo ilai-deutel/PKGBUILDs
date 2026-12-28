@@ -58,7 +58,7 @@ check-versions:
     | xargs -n 1 -- just --quiet check-version
 
 publish package:
-    git subtree push --prefix {{ package }} "{{ AUR_URL }}/$(just extract {{ package }} pkgbase).git" master
+    git subtree push --gpg-sign --prefix {{ package }} "$(just repo-url {{ package }})" master
     git push origin master
 
 [script]
@@ -70,3 +70,12 @@ extract package key:
       exit 1
     fi
     echo "$value"
+
+repo-url package:
+    echo "{{ AUR_URL }}/$(just extract {{ package }} pkgbase).git"
+
+[script]
+fix-conflict package:
+    git fetch "$(just repo-url {{ package }})" master
+    git merge -s ours --allow-unrelated-histories --no-commit FETCH_HEAD
+    git commit -m "{{ package }} subtree sync" -m "git-subtree-dir: {{ package }}" -m "git-subtree-split: $(git rev-parse FETCH_HEAD)"

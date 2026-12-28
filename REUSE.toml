@@ -1,9 +1,6 @@
 version = 1
 
 [[annotations]]
-path = [
-    "README.md",
-    ".gitignore",
-]
+path = ["README.md", "justfile", ".gitignore"]
 SPDX-FileCopyrightText = "Ilaï Deutel"
 SPDX-License-Identifier = "0BSD"
