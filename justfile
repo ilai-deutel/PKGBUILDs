@@ -51,11 +51,11 @@ check-version package:
         echo -e "\033[0;31m{{ package }}: ${current_version} → ${upstream_version}\033[0m"
     fi
 
+[script]
 check-versions:
-    echo {{ all_packages }} \
-    | xargs -n1 \
-    | grep -Ev '(^typst$|^python-xdg$|pypiserver|-git$)' \
-    | xargs -n 1 -- just --quiet check-version
+    for package in 'all-contributors-cli' 'kibi' 'kibi-bin' 'github-markdown-toc'; do
+        just --quiet check-version $package
+    done
 
 publish package:
     git subtree push --gpg-sign --prefix {{ package }} "$(just repo-url {{ package }})" master
